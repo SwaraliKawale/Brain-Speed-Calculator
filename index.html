@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7f9">
+  <meta name="description" content="A simple 60-second mental mathematics game.">
+  <title>Brain Speed Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Brain Speed Calculator home">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Brain Speed</span>
+      </a>
+      <div class="best-score" aria-label="Best score">
+        <span class="best-label">BEST</span>
+        <strong id="best-score">0</strong>
+      </div>
+    </header>
+
+    <section id="home-screen" class="screen home-screen" aria-labelledby="page-title">
+      <div class="intro">
+        <p class="eyebrow">MENTAL MATH CHALLENGE</p>
+        <h1 id="page-title">How quick is<br>your mind?</h1>
+        <p class="intro-copy">Solve as many questions as you can in 60 seconds.</p>
+      </div>
+
+      <div class="level-panel">
+        <div class="section-heading">
+          <h2>Choose your level</h2>
+          <span class="muted">01 / 03</span>
+        </div>
+        <div class="level-options" role="group" aria-label="Choose difficulty">
+          <button class="level-option selected" type="button" data-level="easy" aria-pressed="true">
+            <span class="level-name">Easy</span>
+            <span class="level-detail">Addition · Subtraction</span>
+          </button>
+          <button class="level-option" type="button" data-level="medium" aria-pressed="false">
+            <span class="level-name">Medium</span>
+            <span class="level-detail">Multiplication · Division</span>
+          </button>
+          <button class="level-option" type="button" data-level="hard" aria-pressed="false">
+            <span class="level-name">Hard</span>
+            <span class="level-detail">Squares · Percentages · Mixed</span>
+          </button>
+        </div>
+        <button id="start-button" class="primary-button" type="button">
+          Start challenge <span aria-hidden="true">→</span>
+        </button>
+        <p class="small-note">60 seconds · One point for every correct answer</p>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen game-screen" aria-labelledby="game-title" hidden>
+      <div class="game-heading">
+        <div>
+          <p class="eyebrow" id="game-level-label">EASY LEVEL</p>
+          <h1 id="game-title">Stay focused.</h1>
+        </div>
+        <button id="quit-button" class="text-button" type="button">End game</button>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card timer-card" id="timer-card">
+          <span class="stat-label">TIME LEFT</span>
+          <strong id="timer-value" aria-live="off">60</strong>
+          <span class="stat-unit">seconds</span>
+        </div>
+        <div class="stat-card score-card">
+          <span class="stat-label">YOUR SCORE</span>
+          <strong id="score-value" aria-live="polite">0</strong>
+          <span class="stat-unit">correct answers</span>
+        </div>
+      </div>
+      <div class="timer-track" aria-hidden="true"><div id="timer-bar" class="timer-fill"></div></div>
+
+      <div class="question-card">
+        <p class="question-label">SOLVE THIS</p>
+        <div id="question-text" class="question-text" aria-live="polite">12 + 8</div>
+        <form id="answer-form" autocomplete="off">
+          <label class="visually-hidden" for="answer-input">Your answer</label>
+          <input id="answer-input" name="answer" type="text" inputmode="numeric" placeholder="Your answer" maxlength="12" required>
+          <button id="submit-button" class="primary-button submit-button" type="submit">Submit answer</button>
+        </form>
+        <p id="feedback" class="feedback" role="status" aria-live="polite">Enter your answer and press Submit.</p>
+      </div>
+      <p class="game-tip">Keep going. Every correct answer counts.</p>
+    </section>
+
+    <section id="result-screen" class="screen result-screen" aria-labelledby="result-title" hidden>
+      <p class="eyebrow">CHALLENGE COMPLETE</p>
+      <h1 id="result-title">Nice effort.</h1>
+      <p id="result-copy" class="result-copy">Your 60-second challenge is over.</p>
+      <div class="result-card">
+        <span class="stat-label">YOUR SCORE</span>
+        <strong id="final-score">0</strong>
+        <span class="stat-unit">correct answers</span>
+        <div id="new-best" class="new-best" hidden>NEW PERSONAL BEST</div>
+      </div>
+      <div class="result-actions">
+        <button id="play-again-button" class="primary-button" type="button">Play again <span aria-hidden="true">→</span></button>
+        <button id="change-level-button" class="secondary-button" type="button">Change level</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Brain Speed Calculator</span>
+      <span>Think fast. Have fun.</span>
+    </footer>
+  </main>
+</body>
+</html>
